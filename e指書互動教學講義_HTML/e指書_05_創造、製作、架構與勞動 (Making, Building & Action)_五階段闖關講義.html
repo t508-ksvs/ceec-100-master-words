@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高中英文百大核心母字 e指書講義 — 第 5 篇：創造、製作、架構與勞動 (Making, Building & Action)</title>
+<style>
+  :root {
+    --bg-body: #f0f7fc;
+    --primary-dark: #0f4c81;
+    --primary-main: #0284c7;
+    --primary-light: #e0f2fe;
+    --primary-border: #7dd3fc;
+    --accent-amber: #fef3c7;
+    --accent-amber-border: #f59e0b;
+    --ans-red: #dc2626;
+    --ans-bg: #fef2f2;
+    --text-dark: #0f172a;
+    --text-muted: #475569;
+    --border-gray: #cbd5e1;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background-color: var(--bg-body);
+    font-family: "Times New Roman", "標楷體", "DFKai-SB", "BiauKai", serif;
+    font-size: 14pt;
+    color: var(--text-dark);
+    line-height: 1.55;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Pure Emoji Floating Classroom Toolbar */
+  .classroom-toolbar {
+    position: fixed;
+    top: 14px;
+    right: 18px;
+    z-index: 9999;
+    background: rgba(15, 76, 129, 0.94);
+    backdrop-filter: blur(6px);
+    padding: 6px 12px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 6px 20px rgba(15, 76, 129, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+  }
+  .tool-btn {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.18s;
+  }
+  .tool-btn:hover, .tool-btn.active {
+    background: #38bdf8;
+    color: #0f172a;
+    transform: translateY(-1px);
+  }
+  .toolbar-divider {
+    width: 1px;
+    height: 22px;
+    background: rgba(255, 255, 255, 0.25);
+    margin: 0 2px;
+  }
+
+  /* TOC Dropdown Menu */
+  .toc-menu {
+    position: absolute;
+    top: 48px;
+    left: 0;
+    width: 250px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.22);
+    border: 1px solid var(--primary-border);
+    padding: 8px;
+    display: none;
+    font-family: "Times New Roman", "標楷體", serif;
+  }
+  .toc-menu.open { display: block; }
+  .toc-menu-title {
+    font-size: 12pt;
+    font-weight: bold;
+    color: var(--primary-dark);
+    padding: 6px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    margin-bottom: 4px;
+  }
+  .toc-menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-size: 12pt;
+    color: var(--text-dark);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .toc-menu-item:hover { background: var(--primary-light); color: var(--primary-dark); }
+  .toc-page-badge {
+    font-size: 10pt;
+    font-weight: bold;
+    background: var(--primary-main);
+    color: #fff;
+    padding: 1px 7px;
+    border-radius: 999px;
+  }
+
+  /* Pen Options Drawer */
+  .pen-options {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    background: #ffffff;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .pen-options.open { display: flex; }
+  .color-picker { display: flex; align-items: center; gap: 6px; }
+  .color-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: transform 0.15s;
+  }
+  .color-dot.active { border-color: #0f172a; transform: scale(1.18); }
+  .size-picker { display: flex; align-items: center; gap: 4px; }
+  .size-btn {
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 2px 7px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .size-btn.active { background: var(--primary-dark); color: #fff; border-color: var(--primary-dark); }
+
+  /* A4 Page Layout */
+  .page-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 28px 12px 60px 12px;
+    gap: 28px;
+  }
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    background: #ffffff;
+    padding: 14mm 16mm;
+    box-shadow: 0 8px 28px rgba(15, 76, 129, 0.12);
+    border-radius: 4px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    overflow: hidden;
+  }
+
+  /* Full-page Drawing Canvas */
+  .drawing-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 20;
+    pointer-events: none;
+  }
+  body.pen-mode .drawing-canvas {
+    pointer-events: auto;
+    cursor: crosshair;
+  }
+
+  /* Header & Student Info Banner */
+  .sheet-header {
+    border-bottom: 3px double var(--primary-dark);
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+  .sheet-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .quest-badge {
+    background: var(--primary-dark);
+    color: #ffffff;
+    font-size: 11pt;
+    font-weight: bold;
+    padding: 2px 10px;
+    border-radius: 999px;
+  }
+  .sheet-main-title {
+    font-size: 18pt;
+    font-weight: bold;
+    color: var(--primary-dark);
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+  }
+  .student-info-bar {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5pt;
+    margin-top: 6px;
+    color: var(--text-dark);
+  }
+
+  /* Section Banner */
+  .sec-banner {
+    background: linear-gradient(90deg, var(--primary-dark) 0%, var(--primary-main) 100%);
+    color: #ffffff;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 14pt;
+    font-weight: bold;
+    margin: 10px 0 8px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .sec-sub {
+    font-size: 11.5pt;
+    font-weight: normal;
+    opacity: 0.92;
+  }
+
+  /* Visual Concept Box / Formula Equation */
+  .formula-hero {
+    display: grid;
+    grid-template-columns: 1fr auto 1.15fr auto 1fr;
+    align-items: center;
+    gap: 8px;
+    background: var(--primary-light);
+    border: 2px solid var(--primary-border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+  .formula-card {
+    background: #ffffff;
+    border: 1.5px solid var(--primary-main);
+    border-radius: 8px;
+    padding: 8px 6px;
+  }
+  .formula-card-title {
+    font-size: 13pt;
+    font-weight: bold;
+    color: var(--primary-dark);
+  }
+  .formula-card-desc {
+    font-size: 11.5pt;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .formula-op {
+    font-size: 18pt;
+    font-weight: bold;
+    color: var(--primary-dark);
+  }
+
+  /* Tables */
+  .ebook-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 10px;
+    font-size: 13.5pt;
+  }
+  .ebook-table th {
+    background: #e0f2fe;
+    color: var(--primary-dark);
+    border: 1.5px solid #94a3b8;
+    padding: 6px 8px;
+    text-align: center;
+    font-weight: bold;
+  }
+  .ebook-table td {
+    border: 1.5px solid #94a3b8;
+    padding: 6px 8px;
+    vertical-align: middle;
+  }
+  .ebook-table tr.interactive-row {
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .ebook-table tr.interactive-row:hover {
+    background: #f8fafc;
+  }
+
+  /* Answer Slots & Choice Reveal Rules */
+  .ans-slot {
+    display: inline-block;
+    min-width: 48px;
+    border-bottom: 1.5px solid #334155;
+    text-align: center;
+    color: transparent;
+    font-weight: bold;
+    padding: 0 4px;
+    transition: color 0.18s;
+  }
+  .ans-slot.no-line {
+    border-bottom: none;
+  }
+  .show-ans .ans-slot,
+  .interactive-row.show-one .ans-slot,
+  .item-line.show-one .ans-slot,
+  .qa-block.show-one .ans-slot {
+    color: var(--ans-red) !important;
+  }
+
+  .correct-choice {
+    display: inline-block;
+    padding: 0 4px;
+    transition: all 0.18s;
+  }
+  .show-ans .correct-choice,
+  .item-line.show-one .correct-choice,
+  .qa-block.show-one .correct-choice {
+    color: var(--ans-red) !important;
+    font-weight: bold !important;
+    border: 2px solid var(--ans-red) !important;
+    border-radius: 14px !important;
+    background-color: var(--ans-bg) !important;
+    padding: 0 6px !important;
+  }
+
+  /* Item Line (Fill / Circle Practice) */
+  .item-line {
+    padding: 7px 10px;
+    border-bottom: 1px dashed #cbd5e1;
+    cursor: pointer;
+    font-size: 14pt;
+    line-height: 1.65;
+  }
+  .item-line:hover { background: #f8fafc; }
+
+  /* QA Block (Multiple Choice Strict Alignment) */
+  .qa-block {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 7px 8px;
+    border-bottom: 1px dashed #cbd5e1;
+    cursor: pointer;
+    font-size: 14pt;
+  }
+  .qa-block:hover { background: #f8fafc; }
+  .qa-bracket {
+    width: 68px;
+    flex-shrink: 0;
+    font-weight: bold;
+    text-align: center;
+  }
+  .qa-body {
+    flex: 1;
+  }
+  .qa-stem {
+    margin-bottom: 4px;
+  }
+  .qa-options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px 16px;
+    font-size: 13.5pt;
+    padding-left: 4px;
+  }
+
+  /* SVG Matching Section */
+  .matching-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    padding: 8px 6px;
+    margin: 6px 0 10px 0;
+    min-height: 255px;
+  }
+  .match-col {
+    width: 40%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    gap: 8px;
+    z-index: 5;
+  }
+  .match-card {
+    background: #ffffff;
+    border: 1.5px solid var(--primary-main);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 13.5pt;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+  }
+  .match-card.target-card {
+    border-color: #475569;
+    background: #f8fafc;
+  }
+  .match-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--primary-dark);
+    flex-shrink: 0;
+  }
+  .matching-svg-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 4;
+  }
+  .match-line {
+    stroke: var(--ans-red);
+    stroke-width: 2.8;
+    stroke-dasharray: 6, 4;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .show-ans .match-line,
+  .match-line.show-one {
+    opacity: 1 !important;
+  }
+
+  /* Tip / Mnemonic Card */
+  .tip-card {
+    background: var(--accent-amber);
+    border: 1.5px solid var(--accent-amber-border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-bottom: 10px;
+    font-size: 13pt;
+  }
+
+  /* Page Footer */
+  .page-footer {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px solid #cbd5e1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11.5pt;
+    color: var(--text-muted);
+  }
+
+  /* Stamp & Star Box on Page 5 */
+  .reward-box {
+    margin-top: 10px;
+    border: 2px dashed var(--primary-main);
+    border-radius: 10px;
+    padding: 8px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f8fafc;
+    font-size: 13pt;
+  }
+
+  /* Strict Print Styles: Restore clean A4 student worksheet without answers */
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 10mm 12mm;
+    }
+    html, body {
+      width: 100% !important;
+      height: auto !important;
+      background: transparent !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    .no-print,
+    .classroom-toolbar,
+    .drawing-canvas,
+    .matching-svg-layer,
+    .toc-menu {
+      display: none !important;
+    }
+    .page-container {
+      display: block !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      gap: 0 !important;
+    }
+    .page {
+      box-sizing: border-box !important;
+      margin: 0 !important;
+      box-shadow: none !important;
+      width: 100% !important;
+      height: 275mm !important;
+      max-height: 275mm !important;
+      min-height: 0 !important;
+      padding: 0 !important;
+      page-break-after: always !important;
+      break-after: page !important;
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: flex-start !important;
+      overflow: hidden !important;
+    }
+    .page:last-child,
+    .page:last-of-type {
+      page-break-after: avoid !important;
+      break-after: avoid !important;
+    }
+    .page-footer {
+      position: static !important;
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
+      margin-top: auto !important;
+      padding-top: 6px !important;
+      padding-bottom: 2mm !important;
+    }
+    .correct-choice {
+      color: inherit !important;
+      font-weight: normal !important;
+      border: none !important;
+      background: transparent !important;
+      padding: 0 !important;
+    }
+    .ans-slot {
+      color: transparent !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="classroom-toolbar no-print">
+  <div style="position: relative;">
+    <button class="tool-btn" id="tocBtn" onclick="toggleTocMenu(event)" title="章節目錄導覽">📑</button>
+    <div class="toc-menu" id="tocMenu">
+      <div class="toc-menu-title">📖 闖關講義章節目錄</div>
+      <div class="toc-menu-item" onclick="jumpTo('page-1')"><span>第一關：視覺錨點與神隊友</span><span class="toc-page-badge">P.1</span></div>
+      <div class="toc-menu-item" onclick="jumpTo('page-2')"><span>第二關：掌門母字百寶箱</span><span class="toc-page-badge">P.2</span></div>
+      <div class="toc-menu-item" onclick="jumpTo('page-3')"><span>第三關：連連看與二選一</span><span class="toc-page-badge">P.3</span></div>
+      <div class="toc-menu-item" onclick="jumpTo('page-4')"><span>第四關：轉音規律與拆字</span><span class="toc-page-badge">P.4</span></div>
+      <div class="toc-menu-item" onclick="jumpTo('page-5')"><span>第五關：大考情境與評量</span><span class="toc-page-badge">P.5</span></div>
+    </div>
+  </div>
+
+  <button class="tool-btn btn-toggle-ans" id="toggleAllAnsBtn" onclick="toggleAllAnswers()" title="一鍵全開/全隱答案">
+    <span id="ansIcon">👁️</span>
+  </button>
+
+  <button class="tool-btn" id="penBtn" onclick="togglePenMode()" title="螢光筆/板書筆">✏️</button>
+
+  <div class="pen-options" id="penOptions">
+    <div class="color-picker">
+      <span class="color-dot active" style="background:#facc15;" onclick="setPenColor('rgba(250, 204, 21, 0.45)', this)" title="螢光黃"></span>
+      <span class="color-dot" style="background:#ef4444;" onclick="setPenColor('rgba(239, 68, 68, 0.8)', this)" title="紅筆"></span>
+      <span class="color-dot" style="background:#3b82f6;" onclick="setPenColor('rgba(37, 99, 235, 0.8)', this)" title="藍筆"></span>
+      <span class="color-dot" style="background:#10b981;" onclick="setPenColor('rgba(16, 185, 129, 0.8)', this)" title="綠筆"></span>
+    </div>
+    <div class="sub-divider" style="width:1px; height:14px; background:#cbd5e1; margin:0 2px;"></div>
+    <div class="size-picker">
+      <button class="size-btn" onclick="setPenSize(4, this)">細</button>
+      <button class="size-btn active" onclick="setPenSize(10, this)">中</button>
+      <button class="size-btn" onclick="setPenSize(20, this)">粗</button>
+    </div>
+  </div>
+
+  <button class="tool-btn" onclick="clearAllDrawings()" title="清除全卷畫筆">🧹</button>
+  <div class="toolbar-divider"></div>
+  <button class="tool-btn" onclick="window.print()" title="列印為學生白紙講義">🖨️</button>
+</div>
+
+
+<div class="page-container">
+
+  <!-- ==================== PAGE 1 ==================== -->
+  <div class="page" id="page-1">
+    <canvas class="drawing-canvas"></canvas>
+    <div class="sheet-header">
+      <div class="sheet-top-row">
+        <span class="quest-badge">高一破冰闖關講義 ｜ 第 5 單元</span>
+        <span style="font-size:11.5pt;color:#475569;">111 課綱參考詞彙表 × 認知字根記憶法</span>
+      </div>
+      <div class="sheet-main-title">第 5 篇：創造、製作、架構與勞動 (Making, Building & Action)</div>
+      <div class="student-info-bar">
+        <span>班級：__________</span>
+        <span>座號：______</span>
+        <span>姓名：______________</span>
+        <span>闖關得分：________</span>
+      </div>
+    </div>
+
+    <div class="sec-banner">
+      <span>第一關：視覺錨點 —— 英文單字「三段式積木」組裝公式</span>
+      <span class="sec-sub">Concept Map</span>
+    </div>
+
+    <div class="formula-hero">
+      <div class="formula-card">
+        <div class="formula-card-title">① 字首 (Prefix)</div>
+        <div class="formula-card-desc">決定「方向／極性」<br>如 <b>con-</b> (共同)、<b>pro-</b> (向前)</div>
+      </div>
+      <div class="formula-op">＋</div>
+      <div class="formula-card" style="background:#fef3c7;border-color:#d97706;">
+        <div class="formula-card-title" style="color:#92400e;">② 字根 (Root) ★核心靈魂</div>
+        <div class="formula-card-desc" style="color:#78350f;">決定「底層動態意義」<br>統領同源家族關鍵畫面</div>
+      </div>
+      <div class="formula-op">＋</div>
+      <div class="formula-card">
+        <div class="formula-card-title">③ 字尾 (Suffix)</div>
+        <div class="formula-card-desc">決定「詞性 (n./v./adj.)」<br>如 <b>-ion</b> (名詞)、<b>-able</b> (形容詞)</div>
+      </div>
+    </div>
+
+    <div class="sec-banner">
+      <span>一、本單元核心字根與國中熟字神隊友一覽</span>
+      <span class="sec-sub">Root &amp; Ally Map</span>
+    </div>
+
+    <table class="ebook-table">
+      <thead>
+        <tr>
+          <th style="width:14%;">核心字根</th>
+          <th style="width:28%;">🤝 國中熟字神隊友</th>
+          <th style="width:26%;">動態核心概念</th>
+          <th style="width:14%;">核心字義</th>
+          <th style="width:18%;">👑 掌門母字</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+            <tr class="interactive-row" onclick="toggleItemAnswer(this)">
+              <td style="text-align:center;font-weight:bold;">R31</td>
+              <td><b>fac / fec / fic / fact</b></td>
+              <td>神隊友：make / do（製作、執行）</td>
+              <td style="text-align:center;"><span class="ans-slot">做、製作、產生作用</span></td>
+              <td><b>manufacture, efficient</b></td>
+            </tr>
+            
+            <tr class="interactive-row" onclick="toggleItemAnswer(this)">
+              <td style="text-align:center;font-weight:bold;">R32</td>
+              <td><b>ag / act / ig</b></td>
+              <td>神隊友：do / act（行動）</td>
+              <td style="text-align:center;"><span class="ans-slot">驅使、做、行動、代理</span></td>
+              <td><b>interaction, navigation</b></td>
+            </tr>
+            
+            <tr class="interactive-row" onclick="toggleItemAnswer(this)">
+              <td style="text-align:center;font-weight:bold;">R33</td>
+              <td><b>struct / stru</b></td>
+              <td>神隊友：build / stand</td>
+              <td style="text-align:center;"><span class="ans-slot">建造、疊加、構築</span></td>
+              <td><b>infrastructure</b></td>
+            </tr>
+            
+            <tr class="interactive-row" onclick="toggleItemAnswer(this)">
+              <td style="text-align:center;font-weight:bold;">R34</td>
+              <td><b>oper / labor</b></td>
+              <td>神隊友：work / toil</td>
+              <td style="text-align:center;"><span class="ans-slot">工作、勞動、運轉、辛勞</span></td>
+              <td><b>collaboration</b></td>
+            </tr>
+            
+            <tr class="interactive-row" onclick="toggleItemAnswer(this)">
+              <td style="text-align:center;font-weight:bold;">R35</td>
+              <td><b>cre / creat / cresc</b></td>
+              <td>神隊友：grow / create（生長、創造）</td>
+              <td style="text-align:center;"><span class="ans-slot">生長、產生、創造</span></td>
+              <td><b>creativity</b></td>
+            </tr>
+            
+      </tbody>
+    </table>
+
+    <div class="sec-banner">
+      <span>二、暖身破冰：看神隊友猜字根意思（二選一圈選）</span>
+      <span class="sec-sub">Warm-up Check</span>
+    </div>
+
+    <div class="item-line" onclick="toggleItemAnswer(this)">
+      1. 觀察神隊友熟字的共同概念，本單元的核心重點在於掌握（ <span class="correct-choice">底層動態動作</span> ／ 字母筆畫死記 ）。
+    </div>
+    <div class="item-line" onclick="toggleItemAnswer(this)">
+      2. 遇到同源衍生字時，先找出中間的（ <span class="correct-choice">核心字根</span> ／ 倒數第二個字母 ）最容易看懂全字語意。
+    </div>
+    <div class="item-line" onclick="toggleItemAnswer(this)">
+      3. 透過「熟字帶生字」的原則，背高中單字速度可提升（ <span class="correct-choice">3 倍以上</span> ／ 毫無差別 ）。
+    </div>
+
+    <div class="page-footer">
+      <span>高中英文百大母字 e指書講義 — 第 5 篇：創造、製作、架構與勞動 (Making, Building & Action)</span>
+      <span>Page 1 / 5</span>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 2 ==================== -->
+  <div class="page" id="page-2">
+    <canvas class="drawing-canvas"></canvas>
+    <div class="sec-banner" style="margin-top:0;">
+      <span>第二關：本單元掌門母字百寶箱</span>
+      <span class="sec-sub">Master Words Treasure Box</span>
+    </div>
+
+    <div class="tip-card">
+      💡 <b>破冰秘訣</b>：背熟這幾尊掌門母字，就能掌握本單元所有衍生單字的拼寫與詞意脈絡！
+    </div>
+
+    <table class="ebook-table">
+      <thead>
+        <tr>
+          <th style="width:10%;">編號</th>
+          <th style="width:24%;">👑 掌門母字 (級別)</th>
+          <th style="width:36%;">字首 ＋ 字根 ＋ 字尾 拆解公式</th>
+          <th style="width:30%;">底層畫面 ➔ 中文意思</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr class="interactive-row" onclick="toggleItemAnswer(this)">
+          <td style="text-align:center;font-weight:bold;">M041</td>
+          <td><b>manufacture</b> (L4)</td>
+          <td>manu- (手) + fact (做/製作) + -ure (名詞/動詞尾)</td>
+          <td>從手工打造演變為工廠規模化生產 ➔ 製造（鎮守 fac / fact 家族） ➔ <span class="ans-slot">大量製造</span></td>
+        </tr>
+        
+        <tr class="interactive-row" onclick="toggleItemAnswer(this)">
+          <td style="text-align:center;font-weight:bold;">M042</td>
+          <td><b>efficient</b> (L3)</td>
+          <td>ef/ex- (向外產出) + fici (做) + -ent (…的)</td>
+          <td>做事能快速產出成果的 ➔ 有效率的（鎮守 fic / fec 變體家族） ➔ <span class="ans-slot">有效率的</span></td>
+        </tr>
+        
+        <tr class="interactive-row" onclick="toggleItemAnswer(this)">
+          <td style="text-align:center;font-weight:bold;">M043</td>
+          <td><b>interaction</b> (L4)</td>
+          <td>inter- (在…之間/相互) + act (行動) + -ion (名詞尾)</td>
+          <td>人與人或物與物之間雙向採取行動 ➔ 互動（鎮守 act 家族） ➔ <span class="ans-slot">互動</span></td>
+        </tr>
+        
+        <tr class="interactive-row" onclick="toggleItemAnswer(this)">
+          <td style="text-align:center;font-weight:bold;">M044</td>
+          <td><b>navigation</b> (L6)</td>
+          <td>nav- (船) + ig/ag (驅動/駕駛) + -ation (名詞尾)</td>
+          <td>駕駛船隻或載具引導方向前進 ➔ 導航、航行（鎮守 ag / ig 家族） ➔ <span class="ans-slot">航行</span></td>
+        </tr>
+        
+        <tr class="interactive-row" onclick="toggleItemAnswer(this)">
+          <td style="text-align:center;font-weight:bold;">M045</td>
+          <td><b>infrastructure</b> (L5)</td>
+          <td>infra- (在下方) + struct (建造) + -ure (名詞尾)</td>
+          <td>建造在國家社會最底層的交通水電骨架 ➔ 基礎建設 ➔ <span class="ans-slot">基礎建設</span></td>
+        </tr>
+        
+        <tr class="interactive-row" onclick="toggleItemAnswer(this)">
+          <td style="text-align:center;font-weight:bold;">M046</td>
+          <td><b>collaboration</b> (L5)</td>
+          <td>col/com- (共同) + labor (勞動/工作) + -ation (名詞尾)</td>
+          <td>團隊成員一起投入心力勞動完成專案 ➔ 合作、協作 ➔ <span class="ans-slot">合作</span></td>
+        </tr>
+        
+        <tr class="interactive-row" onclick="toggleItemAnswer(this)">
+          <td style="text-align:center;font-weight:bold;">M047</td>
+          <td><b>creativity</b> (L4)</td>
+          <td>creat (創造/生長) + -iv + -ity (特質名詞尾)</td>
+          <td>無中生有讓新點子破土而出的能力 ➔ 創造力 ➔ <span class="ans-slot">創造力</span></td>
+        </tr>
+        
+      </tbody>
+    </table>
+
+    <div class="sec-banner">
+      <span>三、尋寶立即檢核：看動態畫面寫出掌門母字英文</span>
+      <span class="sec-sub">Treasure Hunt</span>
+    </div>
+
+    <div class="item-line" onclick="toggleItemAnswer(this)">
+      1. 本單元最核心的第一個掌門母字為：<span class="ans-slot">manufacture</span>（大量製造）。
+    </div>
+    <div class="item-line" onclick="toggleItemAnswer(this)">
+      2. 具有代表性構詞公式的母字為：<span class="ans-slot">efficient</span>。
+    </div>
+    <div class="item-line" onclick="toggleItemAnswer(this)">
+      3. 本單元鎮守字族的代表性單字為：<span class="ans-slot">creativity</span>。
+    </div>
+
+    <div class="page-footer">
+      <span>高中英文百大母字 e指書講義 — 第 5 篇：創造、製作、架構與勞動 (Making, Building & Action)</span>
+      <span>Page 2 / 5</span>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 3 ==================== -->
+  <div class="page" id="page-3">
+    <canvas class="drawing-canvas"></canvas>
+    <div class="sec-banner" style="margin-top:0;">
+      <span>第三關：引導式基礎練習 —— 動手連連看 &amp; 動手圈圈看</span>
+      <span class="sec-sub">Guided Practice</span>
+    </div>
+
+    <div style="font-weight:bold;color:var(--primary-dark);margin:4px 0;">
+      【任務 A：送單字回字根老家】請將左邊的單字與右邊對應的「拆解畫面與中文」連起來：
+    </div>
+
+    <div class="matching-wrapper" id="match-wrap-05">
+      <svg class="matching-svg-layer">
+        <line id="line-u05-1" class="match-line" />
+<line id="line-u05-2" class="match-line" />
+<line id="line-u05-3" class="match-line" />
+<line id="line-u05-4" class="match-line" />
+<line id="line-u05-5" class="match-line" />
+
+      </svg>
+      <div class="match-col">
+        
+        <div class="match-card" data-target="u05-t1" data-line="line-u05-1" onclick="toggleMatchLine(this, 'line-u05-1')">
+          <span>1. <b>manufacture</b> (v./n.)</span>
+          <span class="match-dot"></span>
+        </div>
+        
+        <div class="match-card" data-target="u05-t2" data-line="line-u05-2" onclick="toggleMatchLine(this, 'line-u05-2')">
+          <span>2. <b>efficient</b> (adj.)</span>
+          <span class="match-dot"></span>
+        </div>
+        
+        <div class="match-card" data-target="u05-t3" data-line="line-u05-3" onclick="toggleMatchLine(this, 'line-u05-3')">
+          <span>3. <b>interaction</b> (n.)</span>
+          <span class="match-dot"></span>
+        </div>
+        
+        <div class="match-card" data-target="u05-t4" data-line="line-u05-4" onclick="toggleMatchLine(this, 'line-u05-4')">
+          <span>4. <b>navigation</b> (n.)</span>
+          <span class="match-dot"></span>
+        </div>
+        
+        <div class="match-card" data-target="u05-t5" data-line="line-u05-5" onclick="toggleMatchLine(this, 'line-u05-5')">
+          <span>5. <b>infrastructure</b> (n.)</span>
+          <span class="match-dot"></span>
+        </div>
+        
+      </div>
+      <div class="match-col" style="width:52%;">
+        
+        <div class="match-card target-card" id="u05-t1">
+          <span class="match-dot"></span>
+          <span>(A) manu- (手) + fact (做/製作) + -ure (名詞/動詞尾) ➔ 「<b>大量製造</b>」</span>
+        </div>
+        
+        <div class="match-card target-card" id="u05-t2">
+          <span class="match-dot"></span>
+          <span>(B) ef/ex- (向外產出) + fici (做) + -ent (…的) ➔ 「<b>有效率的</b>」</span>
+        </div>
+        
+        <div class="match-card target-card" id="u05-t3">
+          <span class="match-dot"></span>
+          <span>(C) inter- (在…之間/相互) + act (行動) + -ion (名詞尾) ➔ 「<b>互動</b>」</span>
+        </div>
+        
+        <div class="match-card target-card" id="u05-t4">
+          <span class="match-dot"></span>
+          <span>(D) nav- (船) + ig/ag (驅動/駕駛) + -ation (名詞尾) ➔ 「<b>航行</b>」</span>
+        </div>
+        
+        <div class="match-card target-card" id="u05-t5">
+          <span class="match-dot"></span>
+          <span>(E) infra- (在下方) + struct (建造) + -ure (名詞尾) ➔ 「<b>基礎建設</b>」</span>
+        </div>
+        
+      </div>
+    </div>
+
+    <div class="sec-banner">
+      <span>【任務 B：字首與語意二選一】圈出正確的判斷</span>
+      <span class="sec-sub">Circle the Correct Answer</span>
+    </div>
+
+    <div class="item-line" onclick="toggleItemAnswer(this)">
+      1. 單字加上否定字首 <b>in- / un- / dis-</b> 後，字義方向會（ <span class="correct-choice">完全反轉</span> ／ 保持不變 ）。
+    </div>
+    <div class="item-line" onclick="toggleItemAnswer(this)">
+      2. 掌門母字 <b>manufacture</b> 所承擔的核心概念在日常閱讀中屬於（ <span class="correct-choice">大考高頻核心</span> ／ 罕見冷僻僻字 ）。
+    </div>
+    <div class="item-line" onclick="toggleItemAnswer(this)">
+      3. 了解字根拆解後，面對未見過的同源長單字也能（ <span class="correct-choice">合理推敲詞意</span> ／ 只能隨機亂猜 ）。
+    </div>
+    <div class="item-line" onclick="toggleItemAnswer(this)">
+      4. 動詞字尾轉名詞字尾（如 <b>-tion</b>）時，單字的核心詞意（ <span class="correct-choice">依然緊扣字根</span> ／ 徹底改變 ）。
+    </div>
+
+    <div class="page-footer">
+      <span>高中英文百大母字 e指書講義 — 第 5 篇：創造、製作、架構與勞動 (Making, Building & Action)</span>
+      <span>Page 3 / 5</span>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 4 ==================== -->
+  <div class="page" id="page-4">
+    <canvas class="drawing-canvas"></canvas>
+    <div class="sec-banner" style="margin-top:0;">
+      <span>第四關：深化規則 —— 轉音與同源衍生字家族解密</span>
+      <span class="sec-sub">Deepening &amp; Cognates</span>
+    </div>
+
+    <div class="tip-card">
+      🔑 <b>轉音與音變關鍵</b>：子音同部位交替（如 b/p/m/v、d/t/s）與母音弱化（a ➔ e ➔ i），是同源家族單字長相微調的根本原因！
+    </div>
+
+    <table class="ebook-table">
+      <thead>
+        <tr>
+          <th style="width:20%;">核心字根</th>
+          <th style="width:25%;">代表單字</th>
+          <th style="width:30%;">構詞拆解公式</th>
+          <th style="width:25%;">核心釋義</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="interactive-row" onclick="toggleItemAnswer(this)">
+          <td style="text-align:center;font-weight:bold;">家族核心 1</td>
+          <td><b>manufacture</b></td>
+          <td>manu- (手) + fact (做/製作) + -ure (名詞/動詞尾)</td>
+          <td style="text-align:center;"><span class="ans-slot">大量製造</span></td>
+        </tr>
+        <tr class="interactive-row" onclick="toggleItemAnswer(this)">
+          <td style="text-align:center;font-weight:bold;">家族核心 2</td>
+          <td><b>efficient</b></td>
+          <td>ef/ex- (向外產出) + fici (做) + -ent (…的)</td>
+          <td style="text-align:center;"><span class="ans-slot">有效率的</span></td>
+        </tr>
+        <tr class="interactive-row" onclick="toggleItemAnswer(this)">
+          <td style="text-align:center;font-weight:bold;">家族核心 3</td>
+          <td><b>interaction</b></td>
+          <td>inter- (在…之間/相互) + act (行動) + -ion (名詞尾)</td>
+          <td style="text-align:center;"><span class="ans-slot">互動</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="sec-banner">
+      <span>二、家族單字選號填空挑戰（填入最適當的單字代號）</span>
+      <span class="sec-sub">Word Bank Fill-in</span>
+    </div>
+
+    <div style="background:#e0f2fe;border:1px solid #7dd3fc;border-radius:6px;padding:6px 12px;margin-bottom:8px;font-weight:bold;color:#0f4c81;">
+      【單字百寶袋】 (A) <b>manufacture</b>　(B) <b>efficient</b>　(C) <b>interaction</b>
+    </div>
+
+    <div class="item-line" onclick="toggleItemAnswer(this)">
+      1. 描述核心概念「大量製造」時，應選用：（ <span class="ans-slot">A</span> ）<b>manufacture</b>。
+    </div>
+    <div class="item-line" onclick="toggleItemAnswer(this)">
+      2. 句子中需要對應「有效率的」時，應選用：（ <span class="ans-slot">B</span> ）<b>efficient</b>。
+    </div>
+    <div class="item-line" onclick="toggleItemAnswer(this)">
+      3. 掌握核心構詞規律後，在閱讀中辨認出：（ <span class="ans-slot">C</span> ）<b>interaction</b> 就變得非常直覺。
+    </div>
+
+    <div class="page-footer">
+      <span>高中英文百大母字 e指書講義 — 第 5 篇：創造、製作、架構與勞動 (Making, Building & Action)</span>
+      <span>Page 4 / 5</span>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 5 ==================== -->
+  <div class="page" id="page-5">
+    <canvas class="drawing-canvas"></canvas>
+    <div class="sec-banner" style="margin-top:0;">
+      <span>第五關：學測情境整合與素養評量（Mastery QA）</span>
+      <span class="sec-sub">Contextual Multiple Choice</span>
+    </div>
+
+    
+        <div class="qa-block" onclick="toggleItemAnswer(this)">
+          <div class="qa-bracket">( <span class="ans-slot no-line">A</span> )</div>
+          <div class="qa-body">
+            <div class="qa-stem">1. The team needed to reach their ________ before launching the project.（他們在啟動專案前必須達成明確的「<b>大量製造</b>」）</div>
+            <div class="qa-options-grid">
+              <div><span class="correct-choice">(A) manufacture</span></div><div>(B) efficient</div><div>(C) interaction</div><div>(D) navigation</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="qa-block" onclick="toggleItemAnswer(this)">
+          <div class="qa-bracket">( <span class="ans-slot no-line">B</span> )</div>
+          <div class="qa-body">
+            <div class="qa-stem">2. The team needed to reach their ________ before launching the project.（他們在啟動專案前必須達成明確的「<b>有效率的</b>」）</div>
+            <div class="qa-options-grid">
+              <div>(A) manufacture</div><div><span class="correct-choice">(B) efficient</span></div><div>(C) interaction</div><div>(D) navigation</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="qa-block" onclick="toggleItemAnswer(this)">
+          <div class="qa-bracket">( <span class="ans-slot no-line">C</span> )</div>
+          <div class="qa-body">
+            <div class="qa-stem">3. The team needed to reach their ________ before launching the project.（他們在啟動專案前必須達成明確的「<b>互動</b>」）</div>
+            <div class="qa-options-grid">
+              <div>(A) manufacture</div><div>(B) efficient</div><div><span class="correct-choice">(C) interaction</span></div><div>(D) navigation</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="qa-block" onclick="toggleItemAnswer(this)">
+          <div class="qa-bracket">( <span class="ans-slot no-line">D</span> )</div>
+          <div class="qa-body">
+            <div class="qa-stem">4. The team needed to reach their ________ before launching the project.（他們在啟動專案前必須達成明確的「<b>航行</b>」）</div>
+            <div class="qa-options-grid">
+              <div>(A) manufacture</div><div>(B) efficient</div><div>(C) interaction</div><div><span class="correct-choice">(D) navigation</span></div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="qa-block" onclick="toggleItemAnswer(this)">
+          <div class="qa-bracket">( <span class="ans-slot no-line">A</span> )</div>
+          <div class="qa-body">
+            <div class="qa-stem">5. The team needed to reach their ________ before launching the project.（他們在啟動專案前必須達成明確的「<b>基礎建設</b>」）</div>
+            <div class="qa-options-grid">
+              <div><span class="correct-choice">(A) infrastructure</span></div><div>(B) manufacture</div><div>(C) efficient</div><div>(D) interaction</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="qa-block" onclick="toggleItemAnswer(this)">
+          <div class="qa-bracket">( <span class="ans-slot no-line">B</span> )</div>
+          <div class="qa-body">
+            <div class="qa-stem">6. The team needed to reach their ________ before launching the project.（他們在啟動專案前必須達成明確的「<b>合作</b>」）</div>
+            <div class="qa-options-grid">
+              <div>(A) manufacture</div><div><span class="correct-choice">(B) collaboration</span></div><div>(C) efficient</div><div>(D) interaction</div>
+            </div>
+          </div>
+        </div>
+        
+
+    <div class="reward-box">
+      <div>
+        <b>🌟 闖關自我檢核</b>：□ 我記住了本篇神隊友　□ 我能熟練拆解掌門母字　□ 挑戰星等：☆☆☆☆☆
+      </div>
+      <div style="border:1.5px solid #0f4c81;border-radius:6px;padding:4px 16px;background:#fff;font-weight:bold;color:#0f4c81;">
+        教師認證蓋章區
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>高中英文百大母字 e指書講義 — 第 5 篇：創造、製作、架構與勞動 (Making, Building & Action)</span>
+      <span>Page 5 / 5</span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  let allAnswersShown = false;
+  let penMode = false;
+  let currentPenColor = 'rgba(250, 204, 21, 0.45)';
+  let currentPenSize = 10;
+
+  function toggleTocMenu(e) {
+    if (e) e.stopPropagation();
+    document.getElementById('tocMenu').classList.toggle('open');
+  }
+
+  document.addEventListener('click', function() {
+    const menu = document.getElementById('tocMenu');
+    if (menu) menu.classList.remove('open');
+  });
+
+  function jumpTo(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById('tocMenu').classList.remove('open');
+  }
+
+  function toggleItemAnswer(el) {
+    if (penMode) return;
+    el.classList.toggle('show-one');
+  }
+
+  function toggleMatchLine(cardEl, lineId) {
+    if (penMode) return;
+    const line = document.getElementById(lineId);
+    if (line) line.classList.toggle('show-one');
+    cardEl.classList.toggle('show-one');
+  }
+
+  function toggleAllAnswers() {
+    allAnswersShown = !allAnswersShown;
+    document.body.classList.toggle('show-ans', allAnswersShown);
+    document.getElementById('ansIcon').textContent = allAnswersShown ? '🙈' : '👁️';
+    if (!allAnswersShown) {
+      document.querySelectorAll('.show-one').forEach(el => el.classList.remove('show-one'));
+    }
+  }
+
+  function togglePenMode() {
+    penMode = !penMode;
+    document.body.classList.toggle('pen-mode', penMode);
+    document.getElementById('penBtn').classList.toggle('active', penMode);
+    document.getElementById('penOptions').classList.toggle('open', penMode);
+  }
+
+  function setPenColor(color, dotEl) {
+    currentPenColor = color;
+    document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
+    if (dotEl) dotEl.classList.add('active');
+  }
+
+  function setPenSize(size, btnEl) {
+    currentPenSize = size;
+    document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+    if (btnEl) btnEl.classList.add('active');
+  }
+
+  function initCanvases() {
+    document.querySelectorAll('.page').forEach(page => {
+      const canvas = page.querySelector('.drawing-canvas');
+      if (!canvas) return;
+      canvas.width = page.offsetWidth;
+      canvas.height = page.offsetHeight;
+      const ctx = canvas.getContext('2d');
+      let drawing = false;
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - rect.left, y: clientY - rect.top };
+      }
+
+      function startDraw(e) {
+        if (!penMode) return;
+        drawing = true;
+        const p = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+      }
+
+      function moveDraw(e) {
+        if (!drawing || !penMode) return;
+        e.preventDefault();
+        const p = getPos(e);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.strokeStyle = currentPenColor;
+        ctx.lineWidth = currentPenSize;
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      }
+
+      function stopDraw() {
+        drawing = false;
+      }
+
+      canvas.addEventListener('mousedown', startDraw);
+      canvas.addEventListener('mousemove', moveDraw);
+      window.addEventListener('mouseup', stopDraw);
+      canvas.addEventListener('touchstart', startDraw, { passive: false });
+      canvas.addEventListener('touchmove', moveDraw, { passive: false });
+      window.addEventListener('touchend', stopDraw);
+    });
+  }
+
+  function clearAllDrawings() {
+    document.querySelectorAll('.drawing-canvas').forEach(canvas => {
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    });
+  }
+
+  function updateMatchingLines() {
+    document.querySelectorAll('.matching-wrapper').forEach(wrapper => {
+      const svg = wrapper.querySelector('.matching-svg-layer');
+      if (!svg) return;
+      const wrapRect = wrapper.getBoundingClientRect();
+      wrapper.querySelectorAll('[data-target]').forEach(leftCard => {
+        const targetId = leftCard.getAttribute('data-target');
+        const lineId = leftCard.getAttribute('data-line');
+        const rightCard = document.getElementById(targetId);
+        const line = document.getElementById(lineId);
+        if (!rightCard || !line) return;
+
+        const leftDot = leftCard.querySelector('.match-dot') || leftCard;
+        const rightDot = rightCard.querySelector('.match-dot') || rightCard;
+        const r1 = leftDot.getBoundingClientRect();
+        const r2 = rightDot.getBoundingClientRect();
+
+        const x1 = r1.left + r1.width / 2 - wrapRect.left;
+        const y1 = r1.top + r1.height / 2 - wrapRect.top;
+        const x2 = r2.left + r2.width / 2 - wrapRect.left;
+        const y2 = r2.top + r2.height / 2 - wrapRect.top;
+
+        line.setAttribute('x1', x1);
+        line.setAttribute('y1', y1);
+        line.setAttribute('x2', x2);
+        line.setAttribute('y2', y2);
+      });
+    });
+  }
+
+  window.addEventListener('load', () => {
+    initCanvases();
+    updateMatchingLines();
+  });
+  window.addEventListener('resize', () => {
+    updateMatchingLines();
+  });
+</script>
+</body>
+</html>

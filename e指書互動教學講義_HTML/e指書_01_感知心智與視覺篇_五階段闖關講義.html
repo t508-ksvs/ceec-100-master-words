@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高中英文百大核心母字 e指書講義 — 第 1 篇：感知、心智與視覺篇</title>
+<style>
+  :root {
+    --bg-body: #f0f7fc;
+    --primary-dark: #0f4c81;
+    --primary-main: #0284c7;
+    --primary-light: #e0f2fe;
+    --primary-border: #7dd3fc;
+    --accent-amber: #fef3c7;
+    --accent-amber-border: #f59e0b;
+    --ans-red: #dc2626;
+    --ans-bg: #fef2f2;
+    --text-dark: #0f172a;
+    --text-muted: #475569;
+    --border-gray: #cbd5e1;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background-color: var(--bg-body);
+    font-family: "Times New Roman", "標楷體", "DFKai-SB", "BiauKai", serif;
+    font-size: 14pt;
+    color: var(--text-dark);
+    line-height: 1.55;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Pure Emoji Floating Classroom Toolbar */
+  .classroom-toolbar {
+    position: fixed;
+    top: 14px;
+    right: 18px;
+    z-index: 9999;
+    background: rgba(15, 76, 129, 0.94);
+    backdrop-filter: blur(6px);
+    padding: 6px 12px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 6px 20px rgba(15, 76, 129, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+  }
+  .tool-btn {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.18s;
+  }
+  .tool-btn:hover, .tool-btn.active {
+    background: #38bdf8;
+    color: #0f172a;
+    transform: translateY(-1px);
+  }
+  .toolbar-divider {
+    width: 1px;
+    height: 22px;
+    background: rgba(255, 255, 255, 0.25);
+    margin: 0 2px;
+  }
+
+  /* TOC Dropdown Menu */
+  .toc-menu {
+    position: absolute;
+    top: 48px;
+    left: 0;
+    width: 250px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.22);
+    border: 1px solid var(--primary-border);
+    padding: 8px;
+    display: none;
+    font-family: "Times New Roman", "標楷體", serif;
+  }
+  .toc-menu.open { display: block; }
+  .toc-menu-title {
+    font-size: 12pt;
+    font-weight: bold;
+    color: var(--primary-dark);
+    padding: 6px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    margin-bottom: 4px;
+  }
+  .toc-menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-size: 12pt;
+    color: var(--text-dark);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .toc-menu-item:hover { background: var(--primary-light); color: var(--primary-dark); }
+  .toc-page-badge {
+    font-size: 10pt;
+    font-weight: bold;
+    background: var(--primary-main);
+    color: #fff;
+    padding: 1px 7px;
+    border-radius: 999px;
+  }
+
+  /* Pen Options Drawer */
+  .pen-options {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    background: #ffffff;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .pen-options.open { display: flex; }
+  .color-picker { display: flex; align-items: center; gap: 6px; }
+  .color-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: transform 0.15s;
+  }
+  .color-dot.active { border-color: #0f172a; transform: scale(1.18); }
+  .size-picker { display: flex; align-items: center; gap: 4px; }
+  .size-btn {
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 2px 7px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .size-btn.active { background: var(--primary-dark); color: #fff; border-color: var(--primary-dark); }
+
+  /* A4 Page Layout */
+  .page-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 28px 12px 60px 12px;
+    gap: 28px;
+  }
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    background: #ffffff;
+    padding: 14mm 16mm;
+    box-shadow: 0 8px 28px rgba(15, 76, 129, 0.12);
+    border-radius: 4px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    overflow: hidden;
+  }
+
+  /* Full-page Drawing Canvas */
+  .drawing-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 20;
+    pointer-events: none;
+  }
+  body.pen-mode .drawing-canvas {
+    pointer-events: auto;
+    cursor: crosshair;
+  }
+
+  /* Header & Student Info Banner */
+  .sheet-header {
+    border-bottom: 3px double var(--primary-dark);
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+  .sheet-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .quest-badge {
+    background: var(--primary-dark);
+    color: #ffffff;
+    font-size: 11pt;
+    font-weight: bold;
+    padding: 2px 10px;
+    border-radius: 999px;
+  }
+  .sheet-main-title {
+    font-size: 18pt;
+    font-weight: bold;
+    color: var(--primary-dark);
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+  }
+  .student-info-bar {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5pt;
+    margin-top: 6px;
+    color: var(--text-dark);
+  }
+
+  /* Section Banner */
+  .sec-banner {
+    background: linear-gradient(90deg, var(--primary-dark) 0%, var(--primary-main) 100%);
+    color: #ffffff;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 14pt;
+    font-weight: bold;
+    margin: 10px 0 8px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .sec-sub {
+    font-size: 11.5pt;
+    font-weight: normal;
+    opacity: 0.92;
+  }
+
+  /* Visual Concept Box / Formula Equation */
+  .formula-hero {
+    display: grid;
+    grid-template-columns: 1fr auto 1.15fr auto 1fr;
+    align-items: center;
+    gap: 8px;
+    background: var(--primary-light);
+    border: 2px solid var(--primary-border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+  .formula-card {
+    background: #ffffff;
+    border: 1.5px solid var(--primary-main);
+    border-radius: 8px;
+    padding: 8px 6px;
+  }
+  .formula-card-title {
+    font-size: 13pt;
+    font-weight: bold;
+    color: var(--primary-dark);
+  }
+  .formula-card-desc {
+    font-size: 11.5pt;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .formula-op {
+    font-size: 18pt;
+    font-weight: bold;
+    color: var(--primary-dark);
+  }
+
+  /* Tables */
+  .ebook-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 10px;
+    font-size: 13.5pt;
+  }
+  .ebook-table th {
+    background: #e0f2fe;
+    color: var(--primary-dark);
+    border: 1.5px solid #94a3b8;
+    padding: 6px 8px;
+    text-align: center;
+    font-weight: bold;
+  }
+  .ebook-table td {
+    border: 1.5px solid #94a3b8;
+    padding: 6px 8px;
+    vertical-align: middle;
+  }
+  .ebook-table tr.interactive-row {
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .ebook-table tr.interactive-row:hover {
+    background: #f8fafc;
+  }
+
+  /* Answer Slots & Choice Reveal Rules */
+  .ans-slot {
+    display: inline-block;
+    min-width: 48px;
+    border-bottom: 1.5px solid #334155;
+    text-align: center;
+    color: transparent;
+    font-weight: bold;
+    padding: 0 4px;
+    transition: color 0.18s;
+  }
+  .ans-slot.no-line {
+    border-bottom: none;
+  }
+  .show-ans .ans-slot,
+  .interactive-row.show-one .ans-slot,
+  .item-line.show-one .ans-slot,
+  .qa-block.show-one .ans-slot {
+    color: var(--ans-red) !important;
+  }
+
+  .correct-choice {
+    display: inline-block;
+    padding: 0 4px;
+    transition: all 0.18s;
+  }
+  .show-ans .correct-choice,
+  .item-line.show-one .correct-choice,
+  .qa-block.show-one .correct-choice {
+    color: var(--ans-red) !important;
+    font-weight: bold !important;
+    border: 2px solid var(--ans-red) !important;
+    border-radius: 14px !important;
+    background-color: var(--ans-bg) !important;
+    padding: 0 6px !important;
+  }
+
+  /* Item Line (Fill / Circle Practice) */
+  .item-line {
+    padding: 7px 10px;
+    border-bottom: 1px dashed #cbd5e1;
+    cursor: pointer;
+    font-size: 14pt;
+    line-height: 1.65;
+  }
+  .item-line:hover { background: #f8fafc; }
+
+  /* QA Block (Multiple Choice Strict Alignment) */
+  .qa-block {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 7px 8px;
+    border-bottom: 1px dashed #cbd5e1;
+    cursor: pointer;
+    font-size: 14pt;
+  }
+  .qa-block:hover { background: #f8fafc; }
+  .qa-bracket {
+    width: 68px;
+    flex-shrink: 0;
+    font-weight: bold;
+    text-align: center;
+  }
+  .qa-body {
+    flex: 1;
+  }
+  .qa-stem {
+    margin-bottom: 4px;
+  }
+  .qa-options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px 16px;
+    font-size: 13.5pt;
+    padding-left: 4px;
+  }
+
+  /* SVG Matching Section */
+  .matching-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    padding: 8px 6px;
+    margin: 6px 0 10px 0;
+    min-height: 255px;
+  }
+  .match-col {
+    width: 40%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    gap: 8px;
+    z-index: 5;
+  }
+  .match-card {
+    background: #ffffff;
+    border: 1.5px solid var(--primary-main);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 13.5pt;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+  }
+  .match-card.target-card {
+    border-color: #475569;
+    background: #f8fafc;
+  }
+  .match-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--primary-dark);
+    flex-shrink: 0;
+  }
+  .matching-svg-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 4;
+  }
+  .match-line {
+    stroke: var(--ans-red);
+    stroke-width: 2.8;
+    stroke-dasharray: 6, 4;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .show-ans .match-line,
+  .match-line.show-one {
+    opacity: 1 !important;
+  }
+
+  /* Tip / Mnemonic Card */
+  .tip-card {
+    background: var(--accent-amber);
+    border: 1.5px solid var(--accent-amber-border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-bottom: 10px;
+    font-size: 13pt;
+  }
+
+  /* Page Footer */
+  .page-footer {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px solid #cbd5e1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11.5pt;
+    color: var(--text-muted);
+  }
+
+  /* Stamp & Star Box on Page 5 */
+  .reward-box {
+    margin-top: 10px;
+    border: 2px dashed var(--primary-main);
+    border-radius: 10px;
+    padding: 8px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f8fafc;
+    font-size: 13pt;
+  }
+
+  /* Strict Print Styles: Restore clean A4 student worksheet without answers */
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 10mm 12mm;
+    }
+    html, body {
+      width: 100% !important;
+      height: auto !important;
+      background: transparent !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    .no-print,
+    .classroom-toolbar,
+    .drawing-canvas,
+    .matching-svg-layer,
+    .toc-menu {
+      display: none !important;
+    }
+    .page-container {
+      display: block !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      gap: 0 !important;
+    }
+    .page {
+      box-sizing: border-box !important;
+      margin: 0 !important;
+      box-shadow: none !important;
+      width: 100% !important;
+      height: 275mm !important;
+      max-height: 275mm !important;
+      min-height: 0 !important;
+      padding: 0 !important;
+      page-break-after: always !important;
+      break-after: page !important;
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: flex-start !important;
+      overflow: hidden !important;
+    }
+    .page:last-child,
+    .page:last-of-type {
+      page-break-after: avoid !important;
+      break-after: avoid !important;
+    }
+    .page-footer {
+      position: static !important;
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
+      margin-top: auto !important;
+      padding-top: 6px !important;
+      padding-bottom: 2mm !important;
+    }
+    .correct-choice {
+      color: inherit !important;
+      font-weight: normal !important;
+      border: none !important;
+      background: transparent !important;
+      padding: 0 !important;
+    }
+    .ans-slot {
+      color: transparent !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="classroom-toolbar no-print">
+  <div style="position: relative;">
+    <button class="tool-btn" id="tocBtn" onclick="toggleTocMenu(event)" title="章節目錄導覽">📑</button>
+    <div class="toc-menu" id="tocMenu">
+      <div class="toc-menu-title">📖 闖關講義章節目錄</div>
+      <div class="toc-menu-item" onclick="jumpTo('page-1')"><span>第一關：視覺錨點與神隊友</span><span class="toc-page-badge">P.1</span></div>
+      <div class="toc-menu-item" onclick="jumpTo('page-2')"><span>第二關：掌門母字百寶箱</span><span class="toc-page-badge">P.2</span></div>
+      <div class="toc-menu-item" onclick="jumpTo('page-3')"><span>第三關：連連看與二選一</span><span class="toc-page-badge">P.3</span></div>
+      <div class="toc-menu-item" onclick="jumpTo('page-4')"><span>第四關：轉音規律與拆字</span><span class="toc-page-badge">P.4</span></div>
+      <div class="toc-menu-item" onclick="jumpTo('page-5')"><span>第五關：大考情境與評量</span><span class="toc-page-badge">P.5</span></div>
+    </div>
+  </div>
+
+  <button class="tool-btn btn-toggle-ans" id="toggleAllAnsBtn" onclick="toggleAllAnswers()" title="一鍵全開/全隱答案">
+    <span id="ansIcon">👁️</span>
+  </button>
+
+  <button class="tool-btn" id="penBtn" onclick="togglePenMode()" title="螢光筆/板書筆">✏️</button>
+
+  <div class="pen-options" id="penOptions">
+    <div class="color-picker">
+      <span class="color-dot active" style="background:#facc15;" onclick="setPenColor('rgba(250, 204, 21, 0.45)', this)" title="螢光黃"></span>
+      <span class="color-dot" style="background:#ef4444;" onclick="setPenColor('rgba(239, 68, 68, 0.8)', this)" title="紅筆"></span>
+      <span class="color-dot" style="background:#3b82f6;" onclick="setPenColor('rgba(37, 99, 235, 0.8)', this)" title="藍筆"></span>
+      <span class="color-dot" style="background:#10b981;" onclick="setPenColor('rgba(16, 185, 129, 0.8)', this)" title="綠筆"></span>
+    </div>
+    <div class="sub-divider" style="width:1px; height:14px; background:#cbd5e1; margin:0 2px;"></div>
+    <div class="size-picker">
+      <button class="size-btn" onclick="setPenSize(4, this)">細</button>
+      <button class="size-btn active" onclick="setPenSize(10, this)">中</button>
+      <button class="size-btn" onclick="setPenSize(20, this)">粗</button>
+    </div>
+  </div>
+
+  <button class="tool-btn" onclick="clearAllDrawings()" title="清除全卷畫筆">🧹</button>
+  <div class="toolbar-divider"></div>
+  <button class="tool-btn" onclick="window.print()" title="列印為學生白紙講義">🖨️</button>
+</div>
+
+
+<div class="page-container">
+
+  <!-- ==================== PAGE 1 ==================== -->
+  <div class="page" id="page-1">
+    <canvas class="drawing-canvas"></canvas>
+    <div class="sheet-header">
+      <div class="sheet-top-row">
+        <span class="quest-badge">高一破冰闖關講義 ｜ 第 1 單元（M001 ～ M011）</span>
+        <span style="font-size:11.5pt;color:#475569;">111 課綱參考詞彙表 × 認知字根記憶法</span>
+      </div>
+      <div class="sheet-main-title">第 1 篇：感知、心智與視覺篇（眼看・耳聽・心覺・腦知）</div>
+      <div class="student-info-bar">
+        <span>班級：__________</span>
+        <span>座號：______</span>
+        <span>姓名：______________</span>
+        <span>闖關得分：________</span>
+      </div>
+    </div>
+
+    <div class="sec-banner">
+      <span>第一關：視覺錨點 —— 英文單字「三段式積木」組裝公式</span>
+      <span class="sec-sub">Concept Map</span>
+    </div>
+
+    <div class="formula-hero">
+      <div class="formula-card">
+        <div class="formula-card-title">① 字首 (Prefix)</div>
+        <div class="formula-card-desc">決定「方向／正反」<br>如 <b>in-</b> (向內)、<b>super-</b> (在上面)</div>
+      </div>
+      <div class="formula-op">＋</div>
+      <div class="formula-card" style="background:#fef3c7;border-color:#d97706;">
+        <div class="formula-card-title" style="color:#92400e;">② 字根 (Root) ★核心靈魂</div>
+        <div class="formula-card-desc" style="color:#78350f;">決定「核心畫面意義」<br>如 <b>spect</b> (看)、<b>aud</b> (聽)</div>
+      </div>
+      <div class="formula-op">＋</div>
+      <div class="formula-card">
+        <div class="formula-card-title">③ 字尾 (Suffix)</div>
+        <div class="formula-card-desc">決定「詞性 (n./v./adj.)」<br>如 <b>-ion</b> (名詞)、<b>-ive</b> (形容詞)</div>
+      </div>
+    </div>
+
+    <div class="sec-banner">
+      <span>一、用「國中熟字神隊友」秒記第 1 單元 8 大感知字根</span>
+      <span class="sec-sub">Root &amp; Ally Map</span>
+    </div>
+
+    <table class="ebook-table">
+      <thead>
+        <tr>
+          <th style="width:12%;">編號</th>
+          <th style="width:24%;">核心字根</th>
+          <th style="width:28%;">🤝 國中熟字神隊友</th>
+          <th style="width:16%;">核心字根義</th>
+          <th style="width:20%;">👑 本族掌門母字</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="interactive-row" onclick="toggleItemAnswer(this)">
+          <td style="text-align:center;font-weight:bold;">R01</td>
+          <td><b>spect / scop</b></td>
+          <td><b>spy</b> (間諜偷看)、<b>special</b> (特別看)</td>
+          <td style="text-align:center;"><span class="ans-slot">看、觀察</span></td>
+          <td><b>perspective</b> (觀點)</td>
+        </tr>
+        <tr class="interactive-row" onclick="toggleItemAnswer(this)">
+          <td style="text-align:center;font-weight:bold;">R02</td>
+          <td><b>vis / vid</b></td>
+          <td><b>video</b> (影片)、<b>visit</b> (拜訪親眼看)</td>
+          <td style="text-align:center;"><span class="ans-slot">看見</span></td>
+          <td><b>evident</b> (明顯的)</td>
+        </tr>
+        <tr class="interactive-row" onclick="toggleItemAnswer(this)">
+          <td style="text-align:center;font-weight:bold;">R03</td>
+          <td><b>aud</b></td>
+          <td><b>audio</b> (音響／音訊)</td>
+          <td style="text-align:center;"><span class="ans-slot">聽</span></td>
+          <td><b>inaudible</b> (聽不見的)</td>
+        </tr>
+        <tr class="interactive-row" onclick="toggleItemAnswer(this)">
+          <td style="text-align:center;font-weight:bold;">R04</td>
+          <td><b>sens / sent</b></td>
+          <td><b>sense</b> (感官、感覺)</td>
+          <td style="text-align:center;"><span class="ans-slot">感覺</span></td>
+          <td><b>sensitive</b> (敏感的)</td>
+        </tr>
+        <tr class="interactive-row" onclick="toggleItemAnswer(this)">
+          <td style="text-align:center;font-weight:bold;">R05</td>
+          <td><b>ment</b></td>
+          <td><b>mind</b> (心智、頭腦)</td>
+          <td style="text-align:center;"><span class="ans-slot">心智、思考</span></td>
+          <td><b>mentality</b> (心態)</td>
+        </tr>
+        <tr class="interactive-row" onclick="toggleItemAnswer(this)">
+          <td style="text-align:center;font-weight:bold;">R06</td>
+          <td><b>sci / gnos</b></td>
+          <td><b>science</b> (科學)、<b>know</b> (知道)</td>
+          <td style="text-align:center;"><span class="ans-slot">知道、認識</span></td>
+          <td><b>conscience</b> (良心)</td>
+        </tr>
+        <tr class="interactive-row" onclick="toggleItemAnswer(this)">
+          <td style="text-align:center;font-weight:bold;">R07</td>
+          <td><b>path</b></td>
+          <td><b>patient</b> (病人承受痛苦)</td>
+          <td style="text-align:center;"><span class="ans-slot">感受、痛苦</span></td>
+          <td><b>sympathetic</b> (同情的)</td>
+        </tr>
+        <tr class="interactive-row" onclick="toggleItemAnswer(this)">
+          <td style="text-align:center;font-weight:bold;">R08</td>
+          <td><b>clar</b></td>
+          <td><b>clear</b> (清楚的、明亮的)</td>
+          <td style="text-align:center;"><span class="ans-slot">清楚、明白</span></td>
+          <td><b>declaration</b> (宣言)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="sec-banner">
+      <span>二、暖身破冰：看神隊友猜字根意思（二選一圈選）</span>
+      <span class="sec-sub">Warm-up Check</span>
+    </div>
+
+    <div class="item-line" onclick="toggleItemAnswer(this)">
+      1. 想到看 YouTube 的 <b>video</b>（影片），就能記住字根 <b>vid / vis</b> 的意思是：（ <span class="correct-choice">看見</span> ／ 聽見 ）。
+    </div>
+    <div class="item-line" onclick="toggleItemAnswer(this)">
+      2. 想到汽車裡的 <b>audio</b>（音響），就能記住字根 <b>aud</b> 的意思是：（ 看見 ／ <span class="correct-choice">聽見</span> ）。
+    </div>
+    <div class="item-line" onclick="toggleItemAnswer(this)">
+      3. 想到國中學過的 <b>clear</b>（清楚的），把 ea 換成 a，字根 <b>clar</b> 就是：（ <span class="correct-choice">清楚明白</span> ／ 黑暗模糊 ）。
+    </div>
+
+    <div class="page-footer">
+      <span>高中英文百大母字 e指書講義 — 第 1 單元：感知、心智與視覺篇</span>
+      <span>Page 1 / 5</span>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 2 ==================== -->
+  <div class="page" id="page-2">
+    <canvas class="drawing-canvas"></canvas>
+    <div class="sec-banner" style="margin-top:0;">
+      <span>第二關：本單元 11 大掌門母字百寶箱（M001 ～ M011）</span>
+      <span class="sec-sub">Master Words Treasure Box</span>
+    </div>
+
+    <div class="tip-card">
+      💡 <b>破冰秘訣</b>：只要記住這 <b>11 個掌門母字</b>，就能像串粽子一樣，一次解鎖高中 165 個同源單字！
+    </div>
+
+    <table class="ebook-table">
+      <thead>
+        <tr>
+          <th style="width:9%;">編號</th>
+          <th style="width:23%;">👑 掌門母字 (級別)</th>
+          <th style="width:38%;">字首 ＋ 字根 ＋ 字尾 拆解公式</th>
+          <th style="width:30%;">底層畫面 ➔ 中文意思</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="interactive-row" onclick="toggleItemAnswer(this)">
+          <td style="text-align:center;font-weight:bold;">M001</td>
+          <td><b>perspective</b> (L5)</td>
+          <td><b>per-</b> (穿透) + <b>spect</b> (看) + -ive</td>
+          <td>穿透迷霧看全局 ➔ <span class="ans-slot">觀點、遠景</span></td>
+        </tr>
+        <tr class="interactive-row" onclick="toggleItemAnswer(this)">
+          <td style="text-align:center;font-weight:bold;">M002</td>
+          <td><b>microscope</b> (L4)</td>
+          <td><b>micro-</b> (微小) + <b>scop</b> (看)</td>
+          <td>觀察微小事物儀器 ➔ <span class="ans-slot">顯微鏡</span></td>
+        </tr>
+        <tr class="interactive-row" onclick="toggleItemAnswer(this)">
+          <td style="text-align:center;font-weight:bold;">M003</td>
+          <td><b>supervise</b> (L5)</td>
+          <td><b>super-</b> (在上方) + <b>vis</b> (看) + -e</td>
+          <td>站在高處往下看管 ➔ <span class="ans-slot">監督、管理</span></td>
+        </tr>
+        <tr class="interactive-row" onclick="toggleItemAnswer(this)">
+          <td style="text-align:center;font-weight:bold;">M004</td>
+          <td><b>evident</b> (L4)</td>
+          <td><b>e-</b> (出來) + <b>vid</b> (看) + -ent (…的)</td>
+          <td>整個顯現讓人看見 ➔ <span class="ans-slot">明顯的</span></td>
+        </tr>
+        <tr class="interactive-row" onclick="toggleItemAnswer(this)">
+          <td style="text-align:center;font-weight:bold;">M005</td>
+          <td><b>inaudible</b> (L6)</td>
+          <td><b>in-</b> (不) + <b>aud</b> (聽) + -ible (能…的)</td>
+          <td>小聲到耳朵聽不到 ➔ <span class="ans-slot">聽不見的</span></td>
+        </tr>
+        <tr class="interactive-row" onclick="toggleItemAnswer(this)">
+          <td style="text-align:center;font-weight:bold;">M006</td>
+          <td><b>sensitive</b> (L2)</td>
+          <td><b>sens</b> (感覺) + -itive (有…性質的)</td>
+          <td>對刺激充滿感覺的 ➔ <span class="ans-slot">敏感的、體貼的</span></td>
+        </tr>
+        <tr class="interactive-row" onclick="toggleItemAnswer(this)">
+          <td style="text-align:center;font-weight:bold;">M007</td>
+          <td><b>mentality</b> (L6)</td>
+          <td><b>ment</b> (心智) + -al + -ity (狀態名詞)</td>
+          <td>大腦思考運作狀態 ➔ <span class="ans-slot">心態、思維</span></td>
+        </tr>
+        <tr class="interactive-row" onclick="toggleItemAnswer(this)">
+          <td style="text-align:center;font-weight:bold;">M008</td>
+          <td><b>conscience</b> (L4)</td>
+          <td><b>con-</b> (完全) + <b>sci</b> (知曉) + -ence</td>
+          <td>內心深處知曉對錯 ➔ <span class="ans-slot">良心、良知</span></td>
+        </tr>
+        <tr class="interactive-row" onclick="toggleItemAnswer(this)">
+          <td style="text-align:center;font-weight:bold;">M009</td>
+          <td><b>diagnose</b> (L5)</td>
+          <td><b>dia-</b> (穿透) + <b>gnos</b> (知道/認識)</td>
+          <td>看穿症狀知曉病因 ➔ <span class="ans-slot">診斷</span></td>
+        </tr>
+        <tr class="interactive-row" onclick="toggleItemAnswer(this)">
+          <td style="text-align:center;font-weight:bold;">M010</td>
+          <td><b>sympathetic</b> (L4)</td>
+          <td><b>sym-</b> (共同) + <b>path</b> (感受) + -etic</td>
+          <td>共同站在身邊感受痛 ➔ <span class="ans-slot">有同情心的</span></td>
+        </tr>
+        <tr class="interactive-row" onclick="toggleItemAnswer(this)">
+          <td style="text-align:center;font-weight:bold;">M011</td>
+          <td><b>declaration</b> (L5)</td>
+          <td><b>de-</b> (徹底) + <b>clar</b> (清楚) + -ation</td>
+          <td>把立場徹底講清楚 ➔ <span class="ans-slot">宣言、宣布</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="sec-banner">
+      <span>三、尋寶立即檢核：填入正確的掌門母字英文</span>
+      <span class="sec-sub">Treasure Hunt</span>
+    </div>
+
+    <div class="item-line" onclick="toggleItemAnswer(this)">
+      1. <b>micro-</b>（微小）＋ <b>scop</b>（看）＝ 用來看微小細菌的儀器：<span class="ans-slot">microscope</span>（顯微鏡）
+    </div>
+    <div class="item-line" onclick="toggleItemAnswer(this)">
+      2. <b>super-</b>（在上面）＋ <b>vis</b>（看）＝ 站在高處往下看管工程：<span class="ans-slot">supervise</span>（監督）
+    </div>
+    <div class="item-line" onclick="toggleItemAnswer(this)">
+      3. <b>con-</b>（完全）＋ <b>sci</b>（知道）＋ <b>-ence</b> ＝ 自己心裡完全知道對錯：<span class="ans-slot">conscience</span>（良心）
+    </div>
+
+    <div class="page-footer">
+      <span>高中英文百大母字 e指書講義 — 第 1 單元：感知、心智與視覺篇</span>
+      <span>Page 2 / 5</span>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 3 ==================== -->
+  <div class="page" id="page-3">
+    <canvas class="drawing-canvas"></canvas>
+    <div class="sec-banner" style="margin-top:0;">
+      <span>第三關：引導式基礎練習 —— 動手連連看 &amp; 動手圈圈看</span>
+      <span class="sec-sub">Guided Practice</span>
+    </div>
+
+    <div style="font-weight:bold;color:var(--primary-dark);margin:4px 0;">
+      【任務 A：送單字回字根老家】請將左邊的單字與右邊對應的「拆解畫面與中文」連起來：
+    </div>
+
+    <div class="matching-wrapper" id="match-wrap-1">
+      <svg class="matching-svg-layer">
+        <line id="line-u1-1" class="match-line" />
+        <line id="line-u1-2" class="match-line" />
+        <line id="line-u1-3" class="match-line" />
+        <line id="line-u1-4" class="match-line" />
+        <line id="line-u1-5" class="match-line" />
+      </svg>
+
+      <div class="match-col">
+        <div class="match-card" data-target="u1-t3" data-line="line-u1-1" onclick="toggleMatchLine(this, 'line-u1-1')">
+          <span>1. <b>inspect</b> (v.)</span>
+          <span class="match-dot"></span>
+        </div>
+        <div class="match-card" data-target="u1-t5" data-line="line-u1-2" onclick="toggleMatchLine(this, 'line-u1-2')">
+          <span>2. <b>invisible</b> (adj.)</span>
+          <span class="match-dot"></span>
+        </div>
+        <div class="match-card" data-target="u1-t1" data-line="line-u1-3" onclick="toggleMatchLine(this, 'line-u1-3')">
+          <span>3. <b>audience</b> (n.)</span>
+          <span class="match-dot"></span>
+        </div>
+        <div class="match-card" data-target="u1-t4" data-line="line-u1-4" onclick="toggleMatchLine(this, 'line-u1-4')">
+          <span>4. <b>mental</b> (adj.)</span>
+          <span class="match-dot"></span>
+        </div>
+        <div class="match-card" data-target="u1-t2" data-line="line-u1-5" onclick="toggleMatchLine(this, 'line-u1-5')">
+          <span>5. <b>clarify</b> (v.)</span>
+          <span class="match-dot"></span>
+        </div>
+      </div>
+
+      <div class="match-col" style="width:52%;">
+        <div class="match-card target-card" id="u1-t1">
+          <span class="match-dot"></span>
+          <span>(A) <b>aud</b> (聽) + -ience (人) ➔ 現場聽講的「<b>聽眾、觀眾</b>」</span>
+        </div>
+        <div class="match-card target-card" id="u1-t2">
+          <span class="match-dot"></span>
+          <span>(B) <b>clar</b> (清楚) + -ify (使…化) ➔ 使變清楚「<b>澄清、闡明</b>」</span>
+        </div>
+        <div class="match-card target-card" id="u1-t3">
+          <span class="match-dot"></span>
+          <span>(C) <b>in-</b> (往內) + <b>spect</b> (看) ➔ 往裡面仔細看「<b>檢查、視察</b>」</span>
+        </div>
+        <div class="match-card target-card" id="u1-t4">
+          <span class="match-dot"></span>
+          <span>(D) <b>ment</b> (心智) + -al (…的) ➔ 大腦內部的「<b>心理的、精神的</b>」</span>
+        </div>
+        <div class="match-card target-card" id="u1-t5">
+          <span class="match-dot"></span>
+          <span>(E) <b>in-</b> (不) + <b>vis</b> (看) + -ible ➔ 眼睛看不到的「<b>隱形的</b>」</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-banner">
+      <span>【任務 B：字首方向與衍生字二選一】圈出正確的單字或中文意思</span>
+      <span class="sec-sub">Circle the Correct Answer</span>
+    </div>
+
+    <div class="item-line" onclick="toggleItemAnswer(this)">
+      1. <b>re-</b> 是「一再、反覆」＋ <b>spect</b>（看）：因為敬佩而忍不住多看他幾眼 ➔ <b>respect</b> 是（ <span class="correct-choice">尊敬</span> ／ 忽視 ）。
+    </div>
+    <div class="item-line" onclick="toggleItemAnswer(this)">
+      2. <b>ex-</b> 是「往外」＋ <b>spect</b>（看，去 s）：伸長脖子往門外盼望看 ➔ <b>expect</b> 是（ 回憶 ／ <span class="correct-choice">期待、預料</span> ）。
+    </div>
+    <div class="item-line" onclick="toggleItemAnswer(this)">
+      3. <b>pre-</b> 是「事先」＋ <b>view</b>（看）：上課前或電影上映前「先看一遍」 ➔ <b>preview</b> 是（ 複習 ／ <span class="correct-choice">預習、預告片</span> ）。
+    </div>
+    <div class="item-line" onclick="toggleItemAnswer(this)">
+      4. <b>re-</b> 是「再次」＋ <b>view</b>（看）：考試前把課本「再看一遍」 ➔ <b>review</b> 是（ <span class="correct-choice">複習、回顧</span> ／ 預習 ）。
+    </div>
+    <div class="item-line" onclick="toggleItemAnswer(this)">
+      5. <b>tele-</b> 是「遠距離」＋ <b>scop</b>（看）：用來眺望遙遠星空的儀器 ➔ （ microscope ／ <span class="correct-choice">telescope</span> ）（望遠鏡）。
+    </div>
+    <div class="item-line" onclick="toggleItemAnswer(this)">
+      6. <b>sub-</b> 是「在底下」＋ <b>spect</b>（看）：從底下偷偷斜眼看人、覺得怪怪的 ➔ <b>suspect</b> 是（ <span class="correct-choice">懷疑、嫌犯</span> ／ 相信 ）。
+    </div>
+
+    <div class="page-footer">
+      <span>高中英文百大母字 e指書講義 — 第 1 單元：感知、心智與視覺篇</span>
+      <span>Page 3 / 5</span>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 4 ==================== -->
+  <div class="page" id="page-4">
+    <canvas class="drawing-canvas"></canvas>
+    <div class="sec-banner" style="margin-top:0;">
+      <span>第四關：深化規則 —— 字首正反極性與轉音家族解密</span>
+      <span class="sec-sub">Deepening &amp; Rules</span>
+    </div>
+
+    <div class="tip-card">
+      🔑 <b>破解轉音兩大口訣</b>：<br>
+      ① <b>「知曉認知族 (R06)」</b>：<b>sci</b> (科學知) ＝ <b>cogn</b> (認出) ＝ <b>gnos</b> (診斷知) ＝ <b>not</b> (標記知，如 note 筆記)。<br>
+      ② <b>「情感共鳴族 (R07)」</b>：<b>sym-</b> (相同一起) vs. <b>a-</b> (沒有/無) vs. <b>anti-</b> (反對) ＋ <b>path</b> (感受)。
+    </div>
+
+    <div style="font-weight:bold;color:var(--primary-dark);margin-bottom:6px;">
+      一、【同源家族比一比】看字首變化，填入正確的中文關鍵詞：
+    </div>
+
+    <table class="ebook-table">
+      <thead>
+        <tr>
+          <th style="width:20%;">字根家族</th>
+          <th style="width:24%;">大考核心單字</th>
+          <th style="width:32%;">字首 ＋ 字根拆解</th>
+          <th style="width:24%;">核心中文意思</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="interactive-row" onclick="toggleItemAnswer(this)">
+          <td rowspan="3" style="text-align:center;font-weight:bold;"><b>path</b><br>（感受／情緒）</td>
+          <td><b>sympathy</b> (L4)</td>
+          <td><b>sym-</b> (共同) + <b>path</b> (感受) + -y</td>
+          <td style="text-align:center;"><span class="ans-slot">同情、同情心</span></td>
+        </tr>
+        <tr class="interactive-row" onclick="toggleItemAnswer(this)">
+          <td><b>empathy</b> (L5)</td>
+          <td><b>em-</b> (進入心裡) + <b>path</b> (感受) + -y</td>
+          <td style="text-align:center;"><span class="ans-slot">同理心</span></td>
+        </tr>
+        <tr class="interactive-row" onclick="toggleItemAnswer(this)">
+          <td><b>apathy</b> (L6)</td>
+          <td><b>a-</b> (沒有) + <b>path</b> (感受) + -y</td>
+          <td style="text-align:center;"><span class="ans-slot">冷漠、無動於衷</span></td>
+        </tr>
+        <tr class="interactive-row" onclick="toggleItemAnswer(this)">
+          <td rowspan="3" style="text-align:center;font-weight:bold;"><b>sci / cogn</b><br>（知道／認出）</td>
+          <td><b>conscious</b> (L3)</td>
+          <td><b>con-</b> (共同) + <b>sci</b> (知道) + -ous</td>
+          <td style="text-align:center;"><span class="ans-slot">有意識的、清醒的</span></td>
+        </tr>
+        <tr class="interactive-row" onclick="toggleItemAnswer(this)">
+          <td><b>recognize</b> (L3)</td>
+          <td><b>re-</b> (再次) + <b>cogn</b> (知道) + -ize</td>
+          <td style="text-align:center;"><span class="ans-slot">認出、識別</span></td>
+        </tr>
+        <tr class="interactive-row" onclick="toggleItemAnswer(this)">
+          <td><b>ignore</b> (L2)</td>
+          <td><b>i(n)-</b> (不) + <b>gnor</b> (知道) + -e</td>
+          <td style="text-align:center;"><span class="ans-slot">忽視、不理會</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="sec-banner">
+      <span>二、家族單字選號填空挑戰（從上方字庫選出最適合的代號填入）</span>
+      <span class="sec-sub">Word Bank Fill-in</span>
+    </div>
+
+    <div style="background:#e0f2fe;border:1px solid #7dd3fc;border-radius:6px;padding:6px 12px;margin-bottom:8px;font-weight:bold;color:#0f4c81;">
+      【單字百寶袋】 (A) <b>spectators</b> (觀眾)　(B) <b>sensible</b> (明智講理的)　(C) <b>remind</b> (提醒)　(D) <b>declar(e)</b> (宣布)　(E) <b>visual</b> (視覺的)
+    </div>
+
+    <div class="item-line" onclick="toggleItemAnswer(this)">
+      1. 體育場裡看比賽的人，用的是「看 (<b>spect</b>)」而不是聽，所以稱為（ <span class="ans-slot">A</span> ）<b>spectators</b>。
+    </div>
+    <div class="item-line" onclick="toggleItemAnswer(this)">
+      2. <b>re-</b>（再次）＋ <b>mind</b>（心智）：讓事情再次浮現在腦海裡，就是（ <span class="ans-slot">C</span> ）<b>remind</b>（提醒）。
+    </div>
+    <div class="item-line" onclick="toggleItemAnswer(this)">
+      3. <b>sensitive</b> 是「感情敏感的」，而 <b>sensible</b> 則是「通情達理、（ <span class="ans-slot">B</span> ）明智講理的」。
+    </div>
+    <div class="item-line" onclick="toggleItemAnswer(this)">
+      4. 電影特效帶給我們強烈的「眼睛看（<b>vis</b>）」享受，稱為（ <span class="ans-slot">E</span> ）<b>visual</b> effects（視覺效果）。
+    </div>
+    <div class="item-line" onclick="toggleItemAnswer(this)">
+      5. 政府向全國人民把政策「徹底講清楚（<b>de + clar</b>）」，動詞為（ <span class="ans-slot">D</span> ）<b>declare</b>。
+    </div>
+
+    <div class="page-footer">
+      <span>高中英文百大母字 e指書講義 — 第 1 單元：感知、心智與視覺篇</span>
+      <span>Page 4 / 5</span>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 5 ==================== -->
+  <div class="page" id="page-5">
+    <canvas class="drawing-canvas"></canvas>
+    <div class="sec-banner" style="margin-top:0;">
+      <span>第五關：學測情境整合與素養評量（Mastery QA）</span>
+      <span class="sec-sub">Contextual Multiple Choice</span>
+    </div>
+
+    <div class="qa-block" onclick="toggleItemAnswer(this)">
+      <div class="qa-bracket">( <span class="ans-slot no-line">B</span> )</div>
+      <div class="qa-body">
+        <div class="qa-stem">1. Traveling abroad gives young people a broader ________ on the world.（出國旅行能給年輕人更寬廣的世界「<b>觀點／視野</b>」—— 穿透看全局）</div>
+        <div class="qa-options-grid">
+          <div>(A) microscope</div>
+          <div><span class="correct-choice">(B) perspective</span></div>
+          <div>(C) declaration</div>
+          <div>(D) conscience</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-block" onclick="toggleItemAnswer(this)">
+      <div class="qa-bracket">( <span class="ans-slot no-line">C</span> )</div>
+      <div class="qa-body">
+        <div class="qa-stem">2. From the dark clouds in the sky, it is ________ that it is going to rain soon.（從天上的烏雲來看，很「<b>明顯地</b>」快要下雨了 —— 顯現出來讓人看見）</div>
+        <div class="qa-options-grid">
+          <div>(A) inaudible</div>
+          <div>(B) invisible</div>
+          <div><span class="correct-choice">(C) evident</span></div>
+          <div>(D) sympathetic</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-block" onclick="toggleItemAnswer(this)">
+      <div class="qa-bracket">( <span class="ans-slot no-line">A</span> )</div>
+      <div class="qa-body">
+        <div class="qa-stem">3. The teacher spoke in such a low voice that her words were almost ________ to students sitting in the back.（老師聲音太小，坐在後排的學生幾乎「<b>聽不見</b>」—— in + aud + ible）</div>
+        <div class="qa-options-grid">
+          <div><span class="correct-choice">(A) inaudible</span></div>
+          <div>(B) sensitive</div>
+          <div>(C) mental</div>
+          <div>(D) visual</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-block" onclick="toggleItemAnswer(this)">
+      <div class="qa-bracket">( <span class="ans-slot no-line">D</span> )</div>
+      <div class="qa-body">
+        <div class="qa-stem">4. Lisa has very ________ skin, so she always wears sunscreen when going outside.（Lisa 的皮膚非常「<b>敏感</b>」，所以出門總是擦防曬乳 —— sens 感覺）</div>
+        <div class="qa-options-grid">
+          <div>(A) conscious</div>
+          <div>(B) evident</div>
+          <div>(C) clear</div>
+          <div><span class="correct-choice">(D) sensitive</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-block" onclick="toggleItemAnswer(this)">
+      <div class="qa-bracket">( <span class="ans-slot no-line">B</span> )</div>
+      <div class="qa-body">
+        <div class="qa-stem">5. The doctor used a blood test to ________ the patient's illness accurately.（醫生透過驗血來精準「<b>診斷</b>」病人的疾病 —— dia 穿透 + gnos 知道）</div>
+        <div class="qa-options-grid">
+          <div>(A) supervise</div>
+          <div><span class="correct-choice">(B) diagnose</span></div>
+          <div>(C) ignore</div>
+          <div>(D) clarify</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-block" onclick="toggleItemAnswer(this)">
+      <div class="qa-bracket">( <span class="ans-slot no-line">C</span> )</div>
+      <div class="qa-body">
+        <div class="qa-stem">6. Everyone was very ________ when they heard about the earthquake victims.（當大家聽到地震災民的消息時，都感到非常「<b>有同情心的</b>」—— sym 共同 + path 感受）</div>
+        <div class="qa-options-grid">
+          <div>(A) mental</div>
+          <div>(B) visible</div>
+          <div><span class="correct-choice">(C) sympathetic</span></div>
+          <div>(D) audio</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reward-box">
+      <div>
+        <b>🌟 闖關自我檢核</b>：□ 我記住了神隊友　□ 我會拆解 M001~M011　□ 挑戰星等：☆☆☆☆☆
+      </div>
+      <div style="border:1.5px solid #0f4c81;border-radius:6px;padding:4px 16px;background:#fff;font-weight:bold;color:#0f4c81;">
+        教師認證蓋章區
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>高中英文百大母字 e指書講義 — 第 1 單元：感知、心智與視覺篇</span>
+      <span>Page 5 / 5</span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  let allAnswersShown = false;
+  let penMode = false;
+  let currentPenColor = 'rgba(250, 204, 21, 0.45)';
+  let currentPenSize = 10;
+
+  function toggleTocMenu(e) {
+    if (e) e.stopPropagation();
+    document.getElementById('tocMenu').classList.toggle('open');
+  }
+
+  document.addEventListener('click', function() {
+    const menu = document.getElementById('tocMenu');
+    if (menu) menu.classList.remove('open');
+  });
+
+  function jumpTo(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById('tocMenu').classList.remove('open');
+  }
+
+  function toggleItemAnswer(el) {
+    if (penMode) return;
+    el.classList.toggle('show-one');
+  }
+
+  function toggleMatchLine(cardEl, lineId) {
+    if (penMode) return;
+    const line = document.getElementById(lineId);
+    if (line) line.classList.toggle('show-one');
+    cardEl.classList.toggle('show-one');
+  }
+
+  function toggleAllAnswers() {
+    allAnswersShown = !allAnswersShown;
+    document.body.classList.toggle('show-ans', allAnswersShown);
+    document.getElementById('ansIcon').textContent = allAnswersShown ? '🙈' : '👁️';
+    if (!allAnswersShown) {
+      document.querySelectorAll('.show-one').forEach(el => el.classList.remove('show-one'));
+    }
+  }
+
+  function togglePenMode() {
+    penMode = !penMode;
+    document.body.classList.toggle('pen-mode', penMode);
+    document.getElementById('penBtn').classList.toggle('active', penMode);
+    document.getElementById('penOptions').classList.toggle('open', penMode);
+  }
+
+  function setPenColor(color, dotEl) {
+    currentPenColor = color;
+    document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
+    if (dotEl) dotEl.classList.add('active');
+  }
+
+  function setPenSize(size, btnEl) {
+    currentPenSize = size;
+    document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+    if (btnEl) btnEl.classList.add('active');
+  }
+
+  function initCanvases() {
+    document.querySelectorAll('.page').forEach(page => {
+      const canvas = page.querySelector('.drawing-canvas');
+      if (!canvas) return;
+      canvas.width = page.offsetWidth;
+      canvas.height = page.offsetHeight;
+      const ctx = canvas.getContext('2d');
+      let drawing = false;
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - rect.left, y: clientY - rect.top };
+      }
+
+      function startDraw(e) {
+        if (!penMode) return;
+        drawing = true;
+        const p = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+      }
+
+      function moveDraw(e) {
+        if (!drawing || !penMode) return;
+        e.preventDefault();
+        const p = getPos(e);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.strokeStyle = currentPenColor;
+        ctx.lineWidth = currentPenSize;
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      }
+
+      function stopDraw() {
+        drawing = false;
+      }
+
+      canvas.addEventListener('mousedown', startDraw);
+      canvas.addEventListener('mousemove', moveDraw);
+      window.addEventListener('mouseup', stopDraw);
+      canvas.addEventListener('touchstart', startDraw, { passive: false });
+      canvas.addEventListener('touchmove', moveDraw, { passive: false });
+      window.addEventListener('touchend', stopDraw);
+    });
+  }
+
+  function clearAllDrawings() {
+    document.querySelectorAll('.drawing-canvas').forEach(canvas => {
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    });
+  }
+
+  function updateMatchingLines() {
+    document.querySelectorAll('.matching-wrapper').forEach(wrapper => {
+      const svg = wrapper.querySelector('.matching-svg-layer');
+      if (!svg) return;
+      const wrapRect = wrapper.getBoundingClientRect();
+      wrapper.querySelectorAll('[data-target]').forEach(leftCard => {
+        const targetId = leftCard.getAttribute('data-target');
+        const lineId = leftCard.getAttribute('data-line');
+        const rightCard = document.getElementById(targetId);
+        const line = document.getElementById(lineId);
+        if (!rightCard || !line) return;
+
+        const leftDot = leftCard.querySelector('.match-dot') || leftCard;
+        const rightDot = rightCard.querySelector('.match-dot') || rightCard;
+        const r1 = leftDot.getBoundingClientRect();
+        const r2 = rightDot.getBoundingClientRect();
+
+        const x1 = r1.left + r1.width / 2 - wrapRect.left;
+        const y1 = r1.top + r1.height / 2 - wrapRect.top;
+        const x2 = r2.left + r2.width / 2 - wrapRect.left;
+        const y2 = r2.top + r2.height / 2 - wrapRect.top;
+
+        line.setAttribute('x1', x1);
+        line.setAttribute('y1', y1);
+        line.setAttribute('x2', x2);
+        line.setAttribute('y2', y2);
+      });
+    });
+  }
+
+  window.addEventListener('load', () => {
+    initCanvases();
+    updateMatchingLines();
+  });
+  window.addEventListener('resize', () => {
+    updateMatchingLines();
+  });
+</script>
+</body>
+</html>
